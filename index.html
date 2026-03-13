@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интеллектуальный квест посвященный Дню Конституции </title>
+    <style>
+        .block {
+            display: none;
+        }
+
+        .block.active {
+            display: block;
+        }
+      
+    
+  * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100vh;
+        
+        /* Фон */
+        background-image: url('46.jpg'); /* Убедитесь, что название файла совпадает! */
+        background-size: cover;          /* Растянуть на весь экран */
+        background-position: center;     /* Центрировать замок */
+        background-attachment: fixed;    /* Фон не двигается при скролле */
+        background-repeat: no-repeat;
+        
+        /* Центрирование формы */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: sans-serif;
+    }
+
+    /* Настройка для мобильных устройств */
+    @media (max-width: 768px) {
+        body {
+            background-attachment: scroll; /* На телефонах fixed иногда глючит */
+        }
+    }
+
+    /* Стили для формы, чтобы она была поверх фона */
+    .container {
+        background: rgba(255, 255, 255, 0.9); /* Полупрозрачный белый */
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- <img src="43.jpg" alt="Мирский замок" class="responsive-img"> -->
+
+    <div class="flex flex-col gap-8 min-w-screen min-h-screen md:justify-center items-center bg-slate-300/70 p-4">
+
+        <div class="text-2xl font-light">
+          Интеллектуальный квест посвященный Дню Конституции
+
+        </div>
+        <div class="w-full max-w-2xl min-h-screen md:min-h-fit bg-white shadow-lg rounded-2xl p-6">
+            <!-- Блок 1 -->
+            <div id="block1" class="block active">
+                <h2 class="text-2xl font-bold mb-4">Регистрация</h2>
+                <div class="mb-4">
+                    <label class=" text-sm font-medium text-gray-700">ФИО</label>
+                    <input type="text" id="fio"
+                        class="mt-1 w-full bg-slate-300/50 py-2 rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+                <div class="mb-4">
+                    <label class=" text-sm font-medium text-gray-700">Название команды</label>
+                    <input type="text" id="group"
+                        class="mt-1  w-full bg-slate-300/50 py-2 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+                
+                <button onclick="validateAndNextBlock(1)"
+                    class="bg-indigo-600 w-full text-white px-4 py-2 rounded-xl py-4 shadow hover:bg-indigo-700 mt-4">
+                    Далее
+                </button>
+            </div>
+
+
+            <!-- Блок 2 -->
+            <div id="block2" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 1</h2>
+                <div id="questions" class="space-y-6"></div>
+                <button onclick="nextBlock(2)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>
+
+
+
+            <!-- Блок 3 -->
+            <div id="block3" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 2</h2>
+                <div id="questions2" class="space-y-6"></div>
+                <button onclick="nextBlock(3)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>
+            <!-- блок 4 -->
+            <div id="block4" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 3</h2>
+                <div id="questions3" class="space-y-6"></div>
+                <button onclick="nextBlock(4)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>
+            <!-- блок 5 -->
+            <div id="block5" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 4</h2>
+                <div id="questions4" class="space-y-6"></div>
+                <button onclick="nextBlock(5)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>
+            <div id="block6" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 5</h2>
+                <div id="questions5" class="space-y-6"></div>
+                <button onclick="nextBlock(6)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>
+            <div id="block7" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 6</h2>
+                <div id="questions6" class="space-y-6"></div>
+                <button onclick="nextBlock(7)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>
+            <div id="block8" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 7</h2>
+                <div id="questions7" class="space-y-6"></div>
+                <button onclick="nextBlock(8)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>
+            <div id="block9" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 8</h2>
+                <div id="questions8" class="space-y-6"></div>
+                <button onclick="nextBlock(9)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>
+            <div id="block10" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 9</h2>
+                <div id="questions9" class="space-y-6"></div>
+                <button onclick="nextBlock(10)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>
+ <!-- <div id="block11" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 10</h2>
+                <div id="questions10" class="space-y-6"></div>
+                <button onclick="nextBlock(11)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div> -->
+
+              <div id="block11" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 10</h2>
+                <div id="questions10" class="space-y-6"></div>
+                <button onclick="nextBlock(11)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>  <div id="block12" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 11</h2>
+                <div id="questions11" class="space-y-6"></div>
+                <button onclick="nextBlock(12)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>  <div id="block13" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 12</h2>
+                <div id="questions12" class="space-y-6"></div>
+                <button onclick="nextBlock(13)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>  <div id="block14" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 13</h2>
+                <div id="questions13" class="space-y-6"></div>
+                <button onclick="nextBlock(14)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>  <div id="block15" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 14</h2>
+                <div id="questions14" class="space-y-6"></div>
+                <button onclick="nextBlock(15)"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md shadow hover:bg-indigo-700">
+                    Далее
+                </button>
+            </div>
+            
+            <div id="block16" class="block hidden">
+                <h2 class="text-2xl font-bold mb-4">Вопрос 15</h2>
+                <div id="questions15" class="space-y-6"></div>
+                <button onclick="submitForm()"
+                    class="bg-green-600 text-white px-4 py-2 rounded-md shadow hover:bg-green-700">
+                    Завершить
+                </button>
+            </div>
+        </div>
+        <div class="text-2xl font-light">
+        </div>
+    </div>
+
+
+    <script>
+        // Массивы вопросов
+        const questionsBlock2 = [
+            {
+                question_title: " «Когда в Беларуси ежегодно отмечается День Конституции?",
+                answer_variants: [
+                    { answer_title: "А) 3 июля", answer_id_correct: false },
+                    { answer_title: "Б) 15 марта", answer_id_correct: true },
+                    { answer_title: "В) 7 ноября", answer_id_correct: false },
+                    { answer_title: "Г) 25 марта", answer_id_correct: false },
+                ]
+            }
+        ];
+
+        const questionsBlock3 = [
+            {
+                question_title: "«Сколько лет исполняется главному закону страны в этом году, если первая Конституция была принята в 1994 году?",
+                answer_variants: [
+                    { answer_title: "А) 25 лет", answer_id_correct: false },
+                    { answer_title: "Б) 30 лет", answer_id_correct: false },
+                    { answer_title: "В) 32 года", answer_id_correct: true },
+                    { answer_title: "Г) 35 лет", answer_id_correct: false },
+                ]
+            }
+        ];
+
+        const questionsBlock4 = [
+            {
+                question_title: "Из скольких статей состоит Конституция Республики Беларусь (после изменений и дополнений 2022 года)?",
+                answer_variants: [
+                    { answer_title: "А) 146 статей", answer_id_correct: false },
+                    { answer_title: "Б) 156 статей", answer_id_correct: true },
+                    { answer_title: "В) 162 статьи", answer_id_correct: false },
+                    { answer_title: "Г) 179 статей", answer_id_correct: false },
+
+                ]
+            }
+        ];
+        const questionsBlock5 = [
+            {
+                question_title: "Какой исторический правовой документ, действовавший на территории Беларуси, считается одной из первых конституций в средневековой Европе?",
+                answer_variants: [
+                    { answer_title: "А) Русская Правда", answer_id_correct: false },
+                    { answer_title: "Б) Статут Великого Княжества Литовского", answer_id_correct: true },
+                    { answer_title: "В) Соборное уложение", answer_id_correct: false },
+                     { answer_title: "Г) Магдебургское право", answer_id_correct: false },
+                ]
+            }
+        ];
+        const questionsBlock6 = [
+            {
+                question_title: "Кто или что, согласно статье 2 Конституции, является высшей ценностью и целью общества и государства в Беларуси?",
+                answer_variants: [
+                    { answer_title: "А) Суверенитет и независимость", answer_id_correct: false },
+                    { answer_title: "Б) Человек, его права, свободы и гарантии их реализации", answer_id_correct: true },
+                    { answer_title: "В) Народ как единственный источник власти", answer_id_correct: false },
+                    { answer_title: "Г) Президент", answer_id_correct: false },
+
+
+                ]
+            }
+        ];
+        const questionsBlock7 = [
+            {
+                question_title: "Как официально характеризуется форма государственного устройства Республики Беларусь согласно Конституции?",
+                answer_variants: [
+                    { answer_title: "А) Федеративное государство", answer_id_correct: false },
+                    { answer_title: "Б) Конфедерация", answer_id_correct: false },
+                    { answer_title: "В) Унитарное демократическое социальное правовое государство", answer_id_correct: true },
+                    { answer_title: "Г) Союзное государство", answer_id_correct: false },
+
+
+                ]
+            }
+        ];
+        const questionsBlock8 = [
+            {
+                question_title: "Кто является единственным источником государственной власти и носителем суверенитета в Беларуси?",
+                answer_variants: [
+                    { answer_title: "А) Президент", answer_id_correct: false },
+                    { answer_title: "Б) Парламент", answer_id_correct: false },
+                    { answer_title: "В) Правительство", answer_id_correct: false },
+                     { answer_title: "Г) Народ", answer_id_correct: true },
+                
+                ]
+            }
+        ];
+        const questionsBlock9 = [
+            {
+                question_title: "Какие языки являются государственными в Республике Беларусь?",
+                answer_variants: [
+                    { answer_title: "А) Только белорусский", answer_id_correct: false },
+                    { answer_title: "Б) Только русский", answer_id_correct: false },
+                    { answer_title: "В) Белорусский и русский", answer_id_correct: true },
+                    { answer_title: "Г) Белорусский, русский и польский", answer_id_correct: false },
+
+                ]
+            }
+        ];
+        const questionsBlock10 = [
+            {
+                question_title: "Какой новый государственный орган появился в политической системе Беларуси после конституционного референдума 2022 года?",
+                answer_variants: [
+                    { answer_title: "А) Государственный совет", answer_id_correct: false },
+                    { answer_title: "Б) Всебелорусское народное собрание", answer_id_correct: true },
+                    { answer_title: "В) Сенат", answer_id_correct: false },
+                    { answer_title: "Г) Конституционный комитет", answer_id_correct: false },
+                ]
+            }
+        ];
+        const questionsBlock11 = [
+            {
+                question_title: "С какого возраста гражданин Беларуси имеет право участвовать в выборах (обладает активным избирательным правом)?",
+                answer_variants: [
+                    { answer_title: "А) С 16 лет", answer_id_correct: false },
+                    { answer_title: "Б) С 18 лет", answer_id_correct: true },
+                    { answer_title: "В) С 21 года", answer_id_correct: false },
+                     { answer_title: "Г) С 25 лет", answer_id_correct: false },
+
+                ]
+            }
+        ];
+    const questionsBlock12 = [
+                {
+                 question_title: "Что является конституционной обязанностью граждан Беларуси? (Выберите один из вариантов)",
+                     answer_variants: [
+                        { answer_title: "А) Участвовать в митингах", answer_id_correct: false },
+                        { answer_title: "Б) Принимать участие в финансировании государственных расходов путем уплаты налогов", answer_id_correct: true },
+                        { answer_title: "В) Состоять в политических партиях", answer_id_correct: false },
+                        { answer_title: "Г) Иметь высшее образование", answer_id_correct: false },
+
+                    ]
+                }
+           ];
+            const questionsBlock13 = [
+                {
+                     question_title: "Сколько раз Конституция Беларуси выносилась на республиканские референдумы для внесения изменений (включая основные редакции)?",
+                     answer_variants: [
+                         { answer_title: "1", answer_id_correct: false },
+                         { answer_title: "2", answer_id_correct: false },
+                         { answer_title: "3", answer_id_correct: true },
+                     { answer_title: "4", answer_id_correct: false },
+
+                     ]
+                 }
+             ];
+             const questionsBlock14 = [
+                 {
+                     question_title: "С чего начинается текст Конституции?",
+                     answer_variants: [
+                         { answer_title: "А) С названия разделов", answer_id_correct: false },
+                         { answer_title: "Б) С определения статуса Президента", answer_id_correct: false },
+                     { answer_title: "В) С Преамбулы (вступления) ", answer_id_correct: true },
+                         { answer_title: "Г) С гимна", answer_id_correct: false },
+
+                     ]
+                 }
+             ];
+             const questionsBlock15 = [
+                 {
+                     question_title: "Какой минимальный возраст установлен для кандидата на пост Президента Республики Беларусь?",
+                     answer_variants: [
+                         { answer_title: "30 лет", answer_id_correct: false },
+                         { answer_title: "40 лет", answer_id_correct: true },
+                         { answer_title: "35 лет", answer_id_correct: false },
+                         { answer_title: "45 лет", answer_id_correct: false },
+
+                     ]
+                 }
+             ];
+             const questionsBlock16 = [
+                 {
+                     question_title: "Как официально называется раздел Конституции, закрепляющий права и свободы граждан?",
+                     answer_variants: [
+                         { answer_title: "А) Основы конституционного строя ", answer_id_correct: false },
+                         { answer_title: "Б) Личность, общество, государство", answer_id_correct: true },
+                         { answer_title: "В) Права и свободы человека и гражданина ", answer_id_correct: false },
+                         { answer_title: "Г) Заключительные положения", answer_id_correct: false },
+
+                     ]
+                 }
+         ];
+        const answers = []; // Хранение ответов
+
+        // Переход между блоками
+        // function nextBlock(currentBlock) {
+        //   document.getElementById(`block${currentBlock}`).classList.remove("hidden");
+        //   document.getElementById(`block${currentBlock + 1}`).classList.add("hidden");
+        //   if (currentBlock === 1) renderQuestions("questions", questionsBlock2);
+        //   if (currentBlock === 2) renderQuestions("questions2", questionsBlock3);
+        // }
+
+        // Tailwind Utility Classes added to blocks
+        function validateAndNextBlock(currentBlock) {
+            if (currentBlock === 1) {
+                const fio = document.getElementById("fio").value.trim();
+                const group = document.getElementById("group").value.trim();
+               
+
+                if (!fio || !group) {
+                    alert("Пожалуйста, заполните все поля!");
+                    return;
+                }
+            }
+
+            nextBlock(currentBlock);
+        }
+        function nextBlock(currentBlock) {
+            // Скрыть текущий блок
+            document.getElementById(`block${currentBlock}`).classList.remove('active');
+            document.getElementById(`block${currentBlock}`).classList.add('hidden');
+
+            // Показать следующий блок
+            document.getElementById(`block${currentBlock + 1}`).classList.remove('hidden');
+            document.getElementById(`block${currentBlock + 1}`).classList.add('active');
+
+            // Рендеринг вопросов для каждого блока
+            if (currentBlock === 1) renderQuestions("questions", questionsBlock2, "block2");
+            if (currentBlock === 2) renderQuestions("questions2", questionsBlock3, "block3");
+            if (currentBlock === 3) renderQuestions("questions3", questionsBlock4, "block4");
+            if (currentBlock === 4) renderQuestions("questions4", questionsBlock5, "block5");
+            if (currentBlock === 5) renderQuestions("questions5", questionsBlock6, "block6");
+            if (currentBlock === 6) renderQuestions("questions6", questionsBlock7, "block7");
+            if (currentBlock === 7) renderQuestions("questions7", questionsBlock8, "block8");
+            if (currentBlock === 8) renderQuestions("questions8", questionsBlock9, "block9");
+            if (currentBlock === 9) renderQuestions("questions9", questionsBlock10, "block10");
+            if (currentBlock === 10) renderQuestions("questions10", questionsBlock11, "block11");
+             if (currentBlock === 11) renderQuestions("questions11", questionsBlock12, "block12");
+                 if (currentBlock === 12) renderQuestions("questions12", questionsBlock13, "block13");
+                 if (currentBlock === 13) renderQuestions("questions13", questionsBlock14, "block14");
+                 if (currentBlock === 14) renderQuestions("questions14", questionsBlock15, "block15");
+                 if (currentBlock === 15) renderQuestions("questions15", questionsBlock16, "block16");
+        }
+
+        // document.querySelectorAll('.block').forEach((block) => block.classList.add('hidden'));
+        // document.querySelector('.block.active').classList.remove('hidden');
+
+        // function nextBlock(currentBlock) {
+        //   document.getElementById(`block${currentBlock}`).classList.add('hidden');
+        //   document.getElementById(`block${currentBlock + 1}`).classList.remove('hidden');
+        //   if (currentBlock === 1) renderQuestions("questions", questionsBlock2);
+        //      if (currentBlock === 2) renderQuestions("questions2", questionsBlock3);
+        // }
+
+        // Рендер вопросов
+        function renderQuestions(containerId, questions, blockPrefix) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = ""; // Очистить старый контент
+
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement("div");
+                questionDiv.innerHTML = `<h3 class="font-medium text-lg mb-2">${q.question_title}</h3>`;
+                q.answer_variants.forEach((answer, aIndex) => {
+                    const radio = `
+                <label class="block">
+                    <input type="radio" name="${blockPrefix}_q${index}" value="${answer.answer_id_correct}" class="mr-2">
+                    ${answer.answer_title}
+                </label>`;
+                    questionDiv.innerHTML += radio;
+                });
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function sendToTelegram(result) {
+            const botToken = "8131322437:AAFfWkCLylulHyNqwe3irUFY2irbrgNwTEo";
+            const chatId = "-1003479294128"; // ID чата, куда отправить сообщение
+            const apiUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
+
+            // Подготовка содержимого сообщения
+            const message = `
+Студент: ${result.student}
+Название команды: ${result.group}
+Правильных ответов: ${result.answers_correct}
+  `;
+
+            // Отправка POST-запроса
+            fetch(apiUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: message,
+                    parse_mode: "Markdown" // или "HTML", если требуется форматирование
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.ok) {
+                        alert("Результат успешно отправлен в Telegram!");
+                    } else {
+                        alert("Ошибка при отправке: " + data.description);
+                    }
+                })
+                .catch(error => {
+                    console.error("Ошибка:", error);
+                    alert("Не удалось отправить данные в Telegram.");
+                });
+        }
+
+
+
+
+        // Завершение формы
+        function submitForm() {
+            const fio = document.getElementById("fio").value;
+            const group = document.getElementById("group").value;
+          
+
+            let correctAnswers = 0;
+
+            // Проверка ответов блока 2
+            questionsBlock2.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="block2_q${index}"]:checked`);
+                if (selected && selected.value === "true") correctAnswers++;
+            });
+
+            // Проверка ответов блока 3
+            questionsBlock3.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="block3_q${index}"]:checked`);
+                if (selected && selected.value === "true") correctAnswers++;
+            });
+            questionsBlock4.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="block4_q${index}"]:checked`);
+                if (selected && selected.value === "true") correctAnswers++;
+            });
+            questionsBlock5.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="block5_q${index}"]:checked`);
+                if (selected && selected.value === "true") correctAnswers++;
+            });
+            questionsBlock6.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="block6_q${index}"]:checked`);
+                if (selected && selected.value === "true") correctAnswers++;
+            });
+            questionsBlock7.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="block7_q${index}"]:checked`);
+                if (selected && selected.value === "true") correctAnswers++;
+            });
+            questionsBlock8.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="block8_q${index}"]:checked`);
+                if (selected && selected.value === "true") correctAnswers++;
+            });
+            questionsBlock9.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="block9_q${index}"]:checked`);
+                if (selected && selected.value === "true") correctAnswers++;
+            });
+            questionsBlock10.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="block10_q${index}"]:checked`);
+                if (selected && selected.value === "true") correctAnswers++;
+            });
+            questionsBlock11.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="block11_q${index}"]:checked`);
+                if (selected && selected.value === "true") correctAnswers++;
+            });
+  questionsBlock12.forEach((q, index) => {
+                 const selected = document.querySelector(`input[name="block12_q${index}"]:checked`);
+                 if (selected && selected.value === "true") correctAnswers++;
+             });
+             questionsBlock13.forEach((q, index) => {
+                 const selected = document.querySelector(`input[name="block13_q${index}"]:checked`);
+                 if (selected && selected.value === "true") correctAnswers++;
+             });
+             questionsBlock14.forEach((q, index) => {
+                 const selected = document.querySelector(`input[name="block14_q${index}"]:checked`);
+                 if (selected && selected.value === "true") correctAnswers++;
+             });
+             questionsBlock15.forEach((q, index) => {
+                 const selected = document.querySelector(`input[name="block15_q${index}"]:checked`);
+                 if (selected && selected.value === "true") correctAnswers++;
+             });
+             questionsBlock16.forEach((q, index) => {
+                 const selected = document.querySelector(`input[name="block16_q${index}"]:checked`);
+                 if (selected && selected.value === "true") correctAnswers++;
+             });
+
+            const result = {
+                student: fio,
+                group: group,
+                answers_correct: correctAnswers
+            };
+
+            sendToTelegram(result);
+
+            console.log(result);
+            alert(`Результаты отправлены!\n\nФИО: ${fio}\nГруппа: ${group}\nКурс:  ${form}\nПравильных ответов: ${correctAnswers}`);
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</body>
+
+</html>
